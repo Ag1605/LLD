@@ -1,0 +1,214 @@
+The Command Pattern is a Behavioral Design Pattern that converts a request or operation into a separate object called a Command.
+
+It allows us to separate:
+- Who requests an operation
+- What operation should be performed
+- Who actually performs the operation
+Let's understand it step by step using a real-life example.
+1. What is the Command Pattern?
+Imagine a remote control that operates a TV.
+
+The remote has buttons:
+- Turn ON
+- Turn OFF
+- Increase Volume
+- Decrease Volume
+A simple implementation might look like:
+if (button == "ON") {
+    tv.turnOn();
+}
+else if (button == "OFF") {
+    tv.turnOff();
+}
+else if (button == "VOLUME_UP") {
+    tv.increaseVolume();
+}
+
+
+As more buttons are added, the remote becomes complicated.
+
+The Command Pattern solves this by creating a separate command class for every operation.
+
+Consider a TV remote.
+
+When you press the Power button:
+1. The remote receives your button press.
+2. The remote executes a Power command.
+3. The command calls the TV's turnOn() function.
+4. The TV turns ON.
+The remote does not need to know how the TV internally works.
+
+It only knows which command to execute.
+
+3. Why do we need the Command Pattern?
+Without Command Pattern:
+class Remote {
+public:
+    void pressButton(string button) {
+
+        if (button == "ON") {
+            // Turn TV on
+        }
+        else if (button == "OFF") {
+            // Turn TV off
+        }
+        else if (button == "VOLUME_UP") {
+            // Increase volume
+        }
+    }
+};
+
+
+Problems
+- Too many conditions.
+- Remote is tightly coupled to the TV.
+- Adding new operations requires modifying existing code.
+- Difficult to implement undo and redo.
+- Difficult to store or queue operations.
+The Command Pattern encapsulates each operation inside its own class.
+
+There are five main components.
+1. Command Interface
+Defines a common interface for all commands.
+class Command {
+public:
+    virtual void execute() = 0;
+};
+
+
+Every command must implement execute().
+2. Concrete Command
+Implements a particular operation.
+
+Examples:
+- TurnOnCommand
+- TurnOffCommand
+- VolumeUpCommand
+3. Receiver
+The object that actually performs the operation.
+
+In our example:
+class TV {
+public:
+    void turnOn();
+    void turnOff();
+};
+
+
+The TV is the Receiver.
+4. Invoker
+The object that triggers the command.
+
+In our example:
+class Remote {
+private:
+    Command* command;
+};
+
+
+The remote does not perform the operation itself. It calls the command's execute() function.
+5. Client
+Creates the command objects and connects them to the Receiver and Invoker.
+
+5. Architecture
+Command Pattern — TV Remote
+Client
+
+Creates commands and configures the remote
+
+
+Invoker — Remote
+
+Calls execute()
+
+
+Command Interface
+
+execute()
+
+
+Turn ON
+
+Command
+
+
+Turn OFF
+
+Command
+
+
+Volume Up
+
+Command
+
+
+
+
+Receiver — TV
+
+Performs the actual operation
+
+
+
+6. Workflow
+1. Client creates a TV object.
+2. Client creates a TurnOnCommand object and passes the TV to it.
+3. Client assigns the command to the remote.
+4. User presses the remote button.
+5. Remote calls execute().
+6. The command calls tv.turnOn().
+7. The TV performs the operation.
+Notice that the Remote and TV are not directly tightly coupled.
+
+7. Advantages
+- Separates request execution from the requester.
+- Follows the Open/Closed Principle.
+- Supports undo and redo operations.
+- Supports command queues and logging.
+- Makes operations reusable.
+8. Disadvantages
+- Increases the number of classes.
+- Simple operations may require unnecessary abstraction.
+- Undo requires additional logic to store previous state.
+9. Real-world use cases
+Application	Command
+TV remote	Turn ON, Turn OFF
+Text editor	Copy, Paste, Undo
+Banking application	Deposit, Withdraw
+Smart home	Turn lights ON/OFF
+Game	Move, Jump, Attack
+Task queue	Execute background jobs
+
+10. Strategy vs Command
+Strategy	Command
+Encapsulates an algorithm	Encapsulates a request
+Selects how an operation is performed	Represents an operation as an object
+Example: UPI vs Card payment	Example: Turn TV ON
+Usually focuses on interchangeable behavior	Can support queueing, logging, and undo
+
+11. Interview questions
+Q1. What is the Command Pattern?
+
+It encapsulates a request as an object, allowing requests to be parameterized, queued, logged, or undone.
+
+Q2. What is the Receiver?
+
+The object that performs the actual operation. In our example, it is the TV.
+
+Q3. What is the Invoker?
+
+The object that triggers a command. In our example, it is the Remote.
+
+Q4. Can Command Pattern support undo?
+
+Yes. A command can store the previous state or implement an undo() operation.
+
+Q5. Which design principle does it support?
+
+It supports loose coupling and the Open/Closed Principle.
+
+Quick revision
+One-line memory trick
+Command Pattern = Request as an object + Invoker + Receiver.
+
+Example: The remote invokes a command, and the command tells the TV what to do.

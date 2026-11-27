@@ -1,0 +1,192 @@
+The Strategy Pattern is a Behavioral Design Pattern that allows us to define multiple algorithms, put each algorithm in a separate class, and switch between them at runtime.
+
+Let's understand it from the basics, using a real-life example.
+1. What is the Strategy Pattern?
+Imagine you are building a payment application.
+
+A customer can pay using:
+- UPI
+- Credit Card
+- PayPal
+A simple implementation might look like this:
+if (paymentType == "UPI") {
+    // Pay using UPI
+}
+else if (paymentType == "CARD") {
+    // Pay using Credit Card
+}
+else if (paymentType == "PAYPAL") {
+    // Pay using PayPal
+}
+
+
+This works, but as new payment methods are added, the code becomes complicated.
+
+The Strategy Pattern solves this problem by creating a separate class for each payment algorithm.
+Consider an online shopping application.
+
+At checkout, the customer selects a payment method.
+Payment method	Strategy
+UPI	UPI Payment
+Credit Card	Credit Card Payment
+PayPal	PayPal Payment
+
+The shopping application does not need to know the internal implementation of every payment method.
+
+It simply calls:
+paymentStrategy->pay(amount);
+
+
+The selected strategy handles the payment.
+3. Why do we need the Strategy Pattern?
+Without Strategy:
+class Payment {
+public:
+    void pay(string type, int amount) {
+
+        if (type == "UPI") {
+            cout << "Paying using UPI";
+        }
+        else if (type == "CARD") {
+            cout << "Paying using Card";
+        }
+        else if (type == "PAYPAL") {
+            cout << "Paying using PayPal";
+        }
+    }
+};
+
+
+Problems
+1. Too many if-else conditions.
+2. Adding a new payment method requires modifying existing code.
+3. Payment logic becomes tightly coupled.
+4. Testing individual payment methods becomes difficult.
+The Strategy Pattern separates each algorithm into its own class.
+There are four important components.
+1. Strategy Interface
+Defines a common interface for all algorithms.
+class PaymentStrategy {
+public:
+    virtual void pay(int amount) = 0;
+};
+
+
+Every payment strategy must implement pay().
+2. Concrete Strategy
+Each concrete class implements a different algorithm.
+
+Examples:
+- UPIPayment
+- CreditCardPayment
+- PayPalPayment
+3. Context
+The Context class uses a Strategy object.
+
+It does not implement the payment logic itself.
+class ShoppingCart {
+private:
+    PaymentStrategy* strategy;
+};
+
+
+4. Client
+The client selects which strategy to use.
+
+For example:
+cart.setPaymentStrategy(&upi);
+5. Architecture
+Strategy Pattern — Payment System
+Client
+
+Selects the payment method
+
+
+ShoppingCart (Context)
+
+Uses the selected PaymentStrategy
+
+
+PaymentStrategy (Interface)
+
+pay(amount)
+
+
+UPI
+
+Strategy
+
+
+Credit Card
+
+Strategy
+
+
+PayPal
+
+Strategy
+
+
+
+
+
+6. Workflow
+1. Client creates a ShoppingCart.
+2. Client selects a payment strategy, such as UPI.
+3. ShoppingCart stores the selected strategy.
+4. Client calls checkout().
+5. ShoppingCart calls pay() on the selected strategy.
+6. The selected payment algorithm executes.
+The important point is that we can change the strategy without changing the Context class.
+7. Advantages
+- Eliminates complex if-else logic.
+- Follows the Open/Closed Principle.
+- Makes algorithms independently testable.
+- Supports runtime algorithm switching.
+- Promotes loose coupling.
+8. Disadvantages
+- Increases the number of classes.
+- Client must understand which strategy to select.
+- Not useful when there is only one simple algorithm.
+9. Real-world use cases
+Application	Strategies
+Payment system	UPI, Card, PayPal
+Navigation app	Fastest route, shortest route
+Sorting	Quick Sort, Merge Sort
+Compression	ZIP, RAR
+Authentication	Google login, GitHub login
+E-commerce	Different discount calculations
+
+10. Strategy vs Factory Pattern
+Strategy	Factory
+Changes how an operation is performed	Changes how an object is created
+Focuses on algorithms	Focuses on object creation
+Example: UPI vs Card payment logic	Example: Create UPI or Card payment object
+
+A Factory can create a Strategy object, so both patterns can be used together.
+11. Interview questions
+Q1. What is the Strategy Pattern?
+
+It defines a family of algorithms, encapsulates each one, and makes them interchangeable.
+
+Q2. Which design principle does it follow?
+
+Open/Closed Principle: software should be open for extension but closed for modification.
+
+Q3. Can we change the strategy at runtime?
+
+Yes. The Context can receive a different Strategy object during execution.
+
+Q4. Is Strategy a creational or behavioral pattern?
+
+Behavioral.
+
+Q5. What is the main difference between Strategy and State?
+
+Strategy changes the algorithm selected by the client. State changes behavior based on the object's internal state.
+
+Quick revision
+One-line memory trick
+Strategy Pattern = Multiple algorithms + Common interface + Runtime selection.
+
+Example: Instead of writing separate payment conditions inside a shopping cart, create UPI, Credit Card, and PayPal strategy classes, then select one at runtime.
