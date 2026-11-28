@@ -1,0 +1,209 @@
+The State Pattern is a Behavioral Design Pattern that allows an object to change its behavior when its internal state changes.
+
+In simple words:
+The same object behaves differently depending on its current state.
+
+Let's understand it using a real-life example.
+1. What is the State Pattern?
+Imagine an ATM machine.
+
+An ATM behaves differently depending on its current state:
+- No Card Inserted
+- Card Inserted
+- PIN Verified
+- Cash Dispensing
+For example:
+Current State	Action	Behavior
+No Card	Insert Card	Accept card
+No Card	Withdraw Money	Reject transaction
+Card Inserted	Enter PIN	Verify PIN
+PIN Verified	Withdraw Money	Dispense cash
+Consider an ATM.
+
+When the ATM is in the NoCardState:
+atm.withdraw();
+
+
+It displays:
+Please insert your card first.
+
+
+After inserting the card, the ATM changes to CardInsertedState.
+
+Now the same operation behaves differently.
+
+This is the main idea of the State Pattern.
+
+3. Why do we need the State Pattern?
+Without State Pattern, we might write:
+class ATM {
+private:
+    string state;
+
+public:
+    void withdraw() {
+
+        if (state == "NO_CARD") {
+            cout << "Insert card first";
+        }
+        else if (state == "CARD_INSERTED") {
+            cout << "Please enter PIN";
+        }
+        else if (state == "PIN_VERIFIED") {
+            cout << "Dispensing cash";
+        }
+    }
+};
+
+
+Problems
+- Too many if-else conditions.
+- State logic becomes complicated.
+- Adding new states requires modifying existing methods.
+- Difficult to maintain when an object has many states.
+The State Pattern moves each state's behavior into a separate class.
+There are four main components.
+1. State Interface
+Defines the behavior that every state must implement.
+class ATMState {
+public:
+    virtual void insertCard() = 0;
+    virtual void withdraw() = 0;
+};
+
+
+2. Concrete States
+Each state implements different behavior.
+
+Examples:
+- NoCardState
+- CardInsertedState
+- PinVerifiedState
+3. Context
+The main object that maintains its current state.
+
+In our example:
+class ATM {
+private:
+    ATMState* currentState;
+};
+
+
+The ATM delegates operations to its current state.
+4. State Transition
+When an event occurs, the object changes its current state.
+
+For example:
+NoCardState
+     |
+ Insert Card
+     |
+     v
+CardInsertedState
+     |
+  Verify PIN
+     |
+     v
+PinVerifiedState
+
+
+
+5. Architecture
+State Pattern — ATM System
+Client
+
+Uses the ATM
+
+
+ATM (Context)
+
+Maintains the current state
+
+
+ATMState (Interface)
+
+Defines state-specific operations
+
+
+No Card
+
+State
+
+
+Card Inserted
+
+State
+
+
+PIN Verified
+
+State
+
+
+
+
+
+6. Workflow
+1. Client creates an ATM object.
+2. ATM starts in NoCardState.
+3. User inserts a card.
+4. ATM changes to CardInsertedState.
+5. User enters the correct PIN.
+6. ATM changes to PinVerifiedState.
+7. User withdraws money.
+8. ATM dispenses cash because the current state allows it.
+
+7. Advantages
+- Removes complex state-related if-else logic.
+- Each state has its own class.
+- Makes state transitions easier to manage.
+- Follows the Open/Closed Principle.
+- Improves code readability and maintainability.
+8. Disadvantages
+- Increases the number of classes.
+- State transitions can become difficult to manage if poorly designed.
+- May be unnecessary for objects with only one or two simple states.
+9. Real-world use cases
+Application	States
+ATM	No Card, Card Inserted, PIN Verified
+Traffic Light	Red, Yellow, Green
+Media Player	Playing, Paused, Stopped
+Vending Machine	Idle, Item Selected, Dispensing
+Order System	Pending, Shipped, Delivered
+Game Character	Idle, Running, Jumping, Attacking
+
+10. State vs Strategy Pattern
+These two patterns look similar because both use interfaces and interchangeable classes.
+State	Strategy
+Behavior depends on internal state	Algorithm is selected by the client
+State transitions are part of the design	Strategy is usually selected externally
+Example: ATM changes from No Card to PIN Verified	Example: Select UPI or Card payment
+State represents the object's condition	Strategy represents a chosen algorithm
+
+Important: State and Strategy have similar structures, but their intentions are different.
+11. Interview questions
+Q1. What is the State Pattern?
+
+It allows an object to change its behavior when its internal state changes.
+
+Q2. Is State a behavioral pattern?
+
+Yes.
+
+Q3. What is the Context?
+
+The object that maintains and delegates to its current state.
+
+Q4. How are state transitions handled?
+
+The Context or the Concrete State changes the current state object.
+
+Q5. What is the main benefit?
+
+It replaces complicated state-dependent conditions with separate state classes.
+
+Quick revision
+One-line memory trick
+State Pattern = Same object + Different states + Different behavior.
+
+Example: An ATM behaves differently when no card is inserted, when a card is inserted, and when the PIN is verified.

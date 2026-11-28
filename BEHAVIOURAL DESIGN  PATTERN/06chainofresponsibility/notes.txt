@@ -1,0 +1,166 @@
+Chain of Responsibility Design Pattern (LLD)
+The Chain of Responsibility Pattern is a Behavioral Design Pattern in which a request is passed through a chain of objects.
+
+Each object decides:
+- Can I handle this request?
+- If yes, handle it.
+- If no, pass it to the next object in the chain.
+In simple words:
+
+Request → Handler 1 → Handler 2 → Handler 3
+
+Let's understand it using a real-life example.
+1. What is Chain of Responsibility?
+Imagine you are requesting leave from your company.
+
+Your leave request goes through:
+- Team Leader
+- Manager
+- Director
+Depending on the number of leave days, different people approve the request.
+Leave Days	Approver
+1–2 days	Team Leader
+3–5 days	Manager
+More than 5 days	Director
+
+The employee does not need to know who will approve the request.
+
+The request moves through the chain until the appropriate handler processes it
+Suppose an employee requests 4 days of leave.
+1. The request reaches the Team Leader.
+2. The Team Leader can approve only up to 2 days.
+3. The request is passed to the Manager.
+4. The Manager can approve up to 5 days.
+5. The Manager approves the request.
+The Team Leader does not need to know the Manager's internal approval logic.
+
+3. Why do we need this pattern?
+Without Chain of Responsibility, we might write:
+if (leaveDays <= 2) {
+    teamLeader.approve();
+}
+else if (leaveDays <= 5) {
+    manager.approve();
+}
+else {
+    director.approve();
+}
+
+
+Problems
+- Many if-else conditions.
+- Approval logic is tightly coupled.
+- Adding a new approver requires modifying existing code.
+- Difficult to change the approval order.
+Chain of Responsibility moves the handling logic into separate handler classes.
+There are four main components.
+1. Handler Interface
+Defines a common interface for all handlers.
+class Approver {
+public:
+    virtual void setNext(Approver* next) = 0;
+    virtual void approve(int days) = 0;
+};
+
+
+2. Concrete Handlers
+Each handler implements its own approval rules.
+
+Examples:
+- TeamLeader
+- Manager
+- Director
+3. Successor
+Each handler stores a pointer to the next handler.
+Approver* nextApprover;
+
+
+4. Client
+The client creates the chain and sends the request to the first handler.
+teamLeader.approve(4);
+
+
+The request automatically moves through the chain.
+
+5. Architecture
+Chain of Responsibility — Leave Approval
+Client
+
+Employee submits leave request
+
+
+Team Leader
+
+Approves up to 2 days
+
+
+Manager
+
+Approves up to 5 days
+
+
+Director
+
+Approves more than 5 days
+
+
+
+6. Workflow
+1. Client creates Team Leader, Manager, and Director objects.
+2. Client connects them using setNext().
+3. Employee submits a leave request.
+4. The request reaches the Team Leader first.
+5. If the Team Leader cannot approve it, the request moves to the Manager.
+6. If the Manager cannot approve it, the request moves to the Director.
+7. The first suitable handler processes the request.
+7. Advantages
+- Reduces coupling between sender and receiver.
+- Avoids large if-else statements.
+- Easy to add or rearrange handlers.
+- Follows the Open/Closed Principle.
+- Supports flexible request processing.
+8. Disadvantages
+- A request may not be handled if no handler supports it.
+- Requests may travel through many handlers.
+- Debugging the chain can sometimes be difficult.
+9. Real-world use cases
+Application	Chain
+Leave approval	Team Leader → Manager → Director
+Customer support	Level 1 → Level 2 → Level 3
+Logging	Debug → Info → Warning → Error
+Middleware	Authentication → Authorization → Controller
+ATM cash dispensing	₹500 → ₹200 → ₹100 notes
+Exception handling	Specific handler → General handler
+
+10. Chain of Responsibility vs Command
+Chain of Responsibility	Command
+Passes request through handlers	Encapsulates request as an object
+One or more handlers may process it	Invoker executes a command
+Example: Leave approval chain	Example: TV remote command
+
+11. Interview questions
+Q1. What is Chain of Responsibility?
+
+It passes a request along a chain of handlers until one handles it.
+
+Q2. What is a handler?
+
+An object that can process a request or forward it to the next handler.
+
+Q3. Does every handler process the request?
+
+No. A handler may process it, reject it, or forward it.
+
+Q4. What happens if no handler can process the request?
+
+The request reaches the end of the chain and may remain unhandled.
+
+Q5. Is it a behavioral pattern?
+
+Yes.
+
+Quick revision
+One-line memory trick
+Chain of Responsibility = Request + Multiple handlers + Forwarding.
+
+Example: A leave request moves from Team Leader to Manager to Director until someone can approve it.
