@@ -1,0 +1,170 @@
+The Visitor Pattern is a Behavioral Design Pattern.
+
+It allows you to add new operations to a group of existing classes without modifying those classes.
+
+It is useful when you have different types of objects and want to perform different operations on them.
+
+1. Real-Life Example
+Imagine a company with different employee types:
+
+
+
+
+
+
+
+
+
+
+Developer
+- Has a salary
+- Writes code
+- Can receive a salary report
+
+Manager
+- Has a salary
+- Manages a team
+- Can receive a salary report
+
+
+Now suppose we want to perform multiple operations:
+- Calculate salary
+- Generate performance report
+- Calculate bonus
+- Generate tax report
+Without Visitor, we might keep adding new methods inside Developer and Manager.
+
+As the number of operations increases, the classes become difficult to maintain.
+
+Visitor solves this problem by separating operations from the objects.
+2. Why Do We Need Visitor?
+Consider these classes:
+class Developer {
+public:
+    void calculateSalary();
+    void generateReport();
+    void calculateBonus();
+};
+
+class Manager {
+public:
+    void calculateSalary();
+    void generateReport();
+    void calculateBonus();
+};
+
+
+Every time we add a new operation, we modify multiple classes.
+
+Visitor separates the operations into independent visitor classes.
+SalaryVisitor
+ReportVisitor
+BonusVisitor
+
+
+Now we can add new operations without changing the existing employee classes, provided they already support the Visitor interface.
+
+3. Main Components
+Component	Responsibility
+Element	Defines the accept() method
+Concrete Element	Actual objects such as Developer and Manager
+Visitor	Declares operations for each element type
+Concrete Visitor	Implements specific operations
+Client	Creates objects and applies visitors
+                 Visitor
+                   |
+        -----------------------
+        |                     |
+   DeveloperVisitor     ManagerVisitor
+        |                     |
+        -----------------------
+                   |
+                 visit()
+
+                 Element
+                   |
+             accept(Visitor)
+                   |
+        -----------------------
+        |                     |
+    Developer              Manager
+    The important methods are:
+accept(Visitor& visitor);
+
+
+and
+visit(Developer& developer);
+visit(Manager& manager);
+
+
+
+5. How Visitor Works
+1. Client creates a Developer or Manager object.
+2. Client calls employee.accept(visitor).
+3. The employee calls the visitor's corresponding visit() method.
+4. The visitor performs the operation on that employee.
+
+This mechanism is called double dispatch.
+
+In simple words:
+- First dispatch selects the concrete employee's accept() method.
+- Second dispatch selects the visitor's appropriate visit() method.
+
+6. When Should You Use Visitor?
+Use Visitor when:
+- You have many different object types.
+- You need to add many operations to those object types.
+- The object structure is relatively stable.
+- You want to keep operations separate from data classes.
+Common use cases
+- Compiler operations on syntax trees
+- Tax calculations for different financial objects
+- Exporting objects to XML or JSON
+- Reporting systems
+- Shopping cart price calculations
+- File system operations
+
+7. Advantages and Disadvantages
+Advantages	Disadvantages
+Adds new operations without modifying element classes	Adding a new element type requires updating visitors
+Separates operations from object structure	More classes and boilerplate
+Follows Open/Closed Principle for new operations	Can be difficult to understand initially
+Useful for complex object structures	Less suitable when object types change frequently
+
+
+8. Visitor vs Strategy
+Visitor	Strategy
+Adds operations to different object types	Changes an algorithm or behavior
+Uses accept() and visit()	Uses a common strategy interface
+Commonly uses double dispatch	Usually uses runtime polymorphism
+Best when object types are stable	Best when algorithms vary
+
+Example:
+- Visitor: Calculate tax for Car, House, and Stock.
+- Strategy: Choose between CreditCardPayment, UPIPayment, and CashPayment.
+
+9. Interview Questions
+Q1. What is the Visitor Pattern?
+
+A behavioral pattern that separates operations from the objects on which they operate.
+
+Q2. What is double dispatch?
+
+A mechanism where the selected method depends on the runtime types of two objects.
+
+Q3. What is the main disadvantage of Visitor?
+
+Adding a new element type requires modifying the visitor interface and its concrete implementations.
+
+Q4. Which principle does Visitor support?
+
+The Open/Closed Principle when adding new operations to a stable set of element types.
+
+Q5. Where is Visitor commonly used?
+
+Compilers, syntax trees, reporting systems, and object export operations.
+
+One-line Revision
+Visitor Pattern = Add new operations to existing object types without modifying their classes, using accept() and visit() with double dispatch.
+
+Next, we can implement the Visitor Pattern in C++ with complete code, detailed comments, output, and a dry run.

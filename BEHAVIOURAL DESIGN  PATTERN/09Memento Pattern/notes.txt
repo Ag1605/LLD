@@ -1,0 +1,172 @@
+Memento Design Pattern (C++)
+The Memento Pattern is a Behavioral Design Pattern.
+
+It allows an object to save its internal state and restore that state later, without exposing its internal implementation details.
+
+In simple words:
+
+Memento Pattern = Save the state of an object so you can restore it later.
+Imagine you are writing a document.
+
+Initially:
+Hello
+
+
+You add some text:
+Hello World
+
+
+Then you accidentally delete everything:
+(empty)
+
+
+You press Undo.
+
+The editor restores:
+Hello World
+
+
+How does it remember the previous content?
+
+It stores snapshots of the document's state.
+
+That is the basic idea behind the Memento Pattern.
+
+2. Why Do We Need Memento?
+Suppose we have a TextEditor class.
+class TextEditor {
+private:
+    string text;
+};
+
+
+We want to implement:
+- Save current text
+- Undo changes
+- Restore previous text
+A simple approach might expose the internal variable:
+editor.getText();
+editor.setText();
+
+
+But this exposes the internal state and allows other classes to modify it directly.
+
+Memento provides a better structure:
+- The editor creates a snapshot of its state.
+- The snapshot stores the previous state.
+- A separate object manages saved snapshots.
+- The editor restores its state from a snapshot when needed.
+
+3. Main Components
+Component	Responsibility
+Originator	The object whose state needs saving
+Memento	Stores a snapshot of the originator's state
+Caretaker	Stores and manages mementos
+Client	Uses the originator and caretaker
+
+Example mapping
+Component	Text Editor Example
+Originator	TextEditor
+Memento	EditorMemento
+Caretaker	History
+State	Text inside the editor
+             Client
+               |
+               v
+          TextEditor
+          Originator
+               |
+         saveState()
+               |
+               v
+          EditorMemento
+          (Snapshot)
+               |
+               v
+            History
+          Caretaker
+               |
+         restoreState()
+               |
+               v
+          TextEditor
+          TextEditor
+
+
+The important methods are:
+saveState();
+
+
+This creates a snapshot.
+restoreState(memento);
+
+
+This restores the saved state.
+
+5. How Memento Works
+1. The user writes text in the editor.
+2. The editor saves its current state in a memento.
+3. The caretaker stores the memento in history.
+4. The user modifies or deletes the text.
+5. When Undo is requested, the caretaker provides the previous memento.
+6. The editor restores its state from that memento.
+
+
+6. When Should You Use Memento?
+Use Memento when:
+- You need an Undo/Redo feature.
+- You want to save previous object states.
+- You need rollback functionality.
+- You want to restore an object without exposing its internal state.
+Common Use Cases
+- Text editor Undo/Redo
+- Game save points
+- Drawing applications
+- Form state restoration
+- Transaction rollback
+- Configuration history
+
+7. Advantages and Disadvantages
+Advantages	Disadvantages
+Supports Undo and rollback	Snapshots may consume memory
+Preserves encapsulation	Saving large states can be expensive
+Separates state history from business logic	Caretaker must manage snapshot lifecycle
+Makes restoration easier	Frequent snapshots may increase storage usage
+
+
+8. Memento vs Command
+Memento	Command
+Stores an object's previous state	Stores a request or action
+Used for restoring state	Used for executing actions
+Commonly used for Undo	Commonly used for Undo/Redo operations
+Example: Save document state	Example: Delete text command
+
+Simple difference:
+- Memento remembers what the state was.
+- Command remembers what action was performed.
+
+9. Interview Questions
+Q1. What is the Memento Pattern?
+
+A behavioral pattern that captures and restores an object's state without exposing its internal details.
+
+Q2. What are the three main components?
+
+Originator, Memento, and Caretaker.
+
+Q3. What is an Originator?
+
+The object whose state is saved and restored.
+
+Q4. What is a Caretaker?
+
+The object responsible for storing and managing mementos.
+
+Q5. What is the main disadvantage?
+
+Snapshots can consume significant memory when the object's state is large or saved frequently.
+
+One-Line Revision
+Memento Pattern = Capture an object's state in a snapshot and restore it later, commonly used for Undo/Redo.
+
+Next, we can implement the Memento Pattern in C++ using a Text Editor Undo example, with complete code, detailed comments, output, and dry run.

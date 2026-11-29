@@ -1,0 +1,146 @@
+The Mediator Pattern is a Behavioral Design Pattern.
+
+It reduces direct communication between multiple objects by introducing a central object called a Mediator.
+
+Instead of objects communicating with each other directly, they communicate through the mediator.
+Imagine multiple airplanes approaching an airport.
+
+Without an air traffic controller:
+- Plane A communicates directly with Plane B.
+- Plane B communicates directly with Plane C.
+- Plane C communicates directly with Plane A.
+1. Real-Life Example — Air Traffic Control
+As the number of airplanes increases, communication becomes complicated.
+
+With a Mediator:
+- Every plane communicates with the Air Traffic Controller.
+- The controller manages communication.
+- Planes do not need to know about other planes.
+This is exactly what the Mediator Pattern does.
+
+2. Why Do We Need Mediator?
+Suppose we have a chat application with multiple users.
+
+Without Mediator:
+User A <----> User B
+   ^             ^
+   |             |
+   v             v
+User C <----> User D
+
+
+Every user maintains references to other users.
+
+This creates tight coupling.
+
+If we add a new user, we may need to update several existing users.
+
+With Mediator:
+          User A
+             |
+          User B
+             |
+       Chat Mediator
+        /    |    \
+    User C User D User E
+    Every user communicates through the Chat Mediator.
+
+3. Main Components
+Component	Responsibility
+Mediator Interface	Defines communication methods
+Concrete Mediator	Handles communication between objects
+Colleague	Objects that communicate through mediator
+Concrete Colleague	Actual objects such as ChatUser
+Client	Creates users and mediator
+
+
+4. Architecture
+                 Mediator
+                    |
+              ChatMediator
+                    |
+        -------------------------
+        |           |           |
+      User A      User B      User C
+        |           |           |
+        -------- send() --------
+                    |
+             Mediator handles
+              communication
+
+
+The important idea is:
+mediator->sendMessage(message, sender);
+
+
+The sender does not directly contact the receiver.
+
+The mediator decides how the message should be delivered.
+
+5. How Mediator Works
+1. Create a ChatMediator object.
+2. Register users with the mediator.
+3. User A sends a message through the mediator.
+4. The mediator identifies the other users.
+5. The mediator delivers the message to those users.
+
+
+6. When Should You Use Mediator?
+Use Mediator when:
+- Many objects communicate with each other.
+- Objects have too many direct dependencies.
+- Communication logic is becoming complicated.
+- You want to centralize communication.
+Common Use Cases
+- Chat applications
+- Air traffic control systems
+- GUI dialog boxes
+- Multiplayer game coordination
+- Event management systems
+- Microservice communication coordination (conceptually)
+
+7. Advantages and Disadvantages
+Advantages	Disadvantages
+Reduces coupling between objects	Mediator can become too large
+Centralizes communication logic	Adds an extra layer
+Makes objects easier to maintain	Mediator may become a single point of complexity
+Objects don't need to know each other	Poorly designed mediator can become a God Object
+
+
+8. Mediator vs Observer
+Mediator	Observer
+Centralizes communication between objects	Notifies subscribers about changes
+Controls how objects interact	Usually broadcasts events
+Objects communicate through mediator	Subject notifies observers
+Example: Chat room	Example: Notification system
+
+Simple difference:
+- Mediator controls communication.
+- Observer distributes notifications.
+
+9. Interview Questions
+Q1. What is the Mediator Pattern?
+
+A behavioral pattern that centralizes communication between multiple objects.
+
+Q2. What problem does Mediator solve?
+
+It reduces tight coupling caused by direct communication between objects.
+
+Q3. What is a Concrete Mediator?
+
+The class that implements the communication logic between colleagues.
+
+Q4. What is the main disadvantage?
+
+The mediator can become overly complex if too much logic is placed inside it.
+
+Q5. Which principle does Mediator support?
+
+It supports low coupling by reducing direct dependencies between objects.
+
+One-Line Revision
+Mediator Pattern = Objects communicate through a central mediator instead of directly communicating with each other.
+
+Next, we can implement the Mediator Pattern in C++ using a Chat Room example, with complete code, detailed comments, output, and dry run.
+
